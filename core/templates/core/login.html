@@ -1,0 +1,31 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Log in - Lost & Found{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <div class="card p-4 bg-glass">
+      <h3 class="mb-3">Log in</h3>
+      <form method="post">
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+          <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+        {% endif %}
+        <div class="mb-3">
+          <label class="form-label">Username</label>
+          {{ form.username }}
+          {% for err in form.username.errors %}<div class="text-danger small">{{ err }}</div>{% endfor %}
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Password</label>
+          {{ form.password }}
+          {% for err in form.password.errors %}<div class="text-danger small">{{ err }}</div>{% endfor %}
+        </div>
+        <button class="btn btn-primary" type="submit">Log in</button>
+        <a class="btn btn-link" href="{% url 'register' %}">Create account</a>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

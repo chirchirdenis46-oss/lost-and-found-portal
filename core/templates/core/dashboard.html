@@ -1,0 +1,147 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Dashboard - Lost & Found Portal{% endblock %}
+
+{% block content %}
+<div class="mb-5">
+  <div class="d-flex flex-column flex-md-row align-items-start justify-content-between gap-3 mb-4">
+    <div>
+      <p class="text-uppercase text-primary small mb-2">Dashboard overview</p>
+      <h1 class="fw-bold">Community reports at a glance</h1>
+      <p class="text-muted mb-0">Track lost and found reports, view details, and browse recent items from your community.</p>
+    </div>
+    <div class="d-flex align-items-center gap-3">
+      <div class="dropdown">
+        <button class="btn btn-light position-relative" id="notifDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+          🔔
+          {% if notifications_count and notifications_count > 0 %}
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">{{ notifications_count }}</span>
+          {% endif %}
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end p-2 shadow" aria-labelledby="notifDropdown" style="min-width:280px;">
+          <li class="dropdown-header">Recent activity</li>
+          {% if recent_items %}
+            {% for it in recent_items %}
+              <li>
+                <a class="dropdown-item small" href="{% url 'item_detail' it.id %}">
+                  <strong class="me-1">{{ it.title }}</strong>
+                  <div class="text-muted small">{{ it.get_status_display }} • {{ it.created_at|date:'M d, H:i' }}</div>
+                </a>
+              </li>
+            {% endfor %}
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-center small" href="{% url 'dashboard' %}">View all</a></li>
+          {% else %}
+            <li class="px-3 py-2 small text-muted">No recent activity</li>
+          {% endif %}
+        </ul>
+      </div>
+      <a href="/portal/" class="btn btn-primary btn-lg align-self-center">Submit a Report</a>
+    </div>
+  </div>
+
+  <div class="row g-4 mb-5">
+    <div class="col-md-4">
+      <div class="card bg-glass stat-card shadow-sm p-4 text-center">
+        <h6 class="text-uppercase text-muted mb-3">Total Reports</h6>
+        <h2 class="display-5 fw-bold text-primary">{{ total_count }}</h2>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card bg-glass stat-card shadow-sm p-4 text-center">
+        <h6 class="text-uppercase text-muted mb-3">Lost Items</h6>
+        <h2 class="display-5 fw-bold text-danger">{{ lost_count }}</h2>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card bg-glass stat-card shadow-sm p-4 text-center">
+        <h6 class="text-uppercase text-muted mb-3">Found Items</h6>
+        <h2 class="display-5 fw-bold text-success">{{ found_count }}</h2>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="card bg-glass shadow-sm">
+      <div class="card-header bg-danger text-white rounded-top-4">
+        <h5 class="mb-0">🔴 Lost Items ({{ lost_count }})</h5>
+      </div>
+      <div class="card-body">
+        {% if lost_items %}
+          <div class="list-group">
+            {% for item in lost_items %}
+              <div class="list-group-item mb-3 rounded-4 shadow-sm">
+                <div class="d-flex justify-content-between align-items-start gap-3">
+                  <div class="flex-grow-1">
+                    <a href="{% url 'item_detail' item.id %}" class="stretched-link text-decoration-none text-dark">
+                      <h6 class="mb-1">{{ item.title }}</h6>
+                    </a>
+                    <p class="mb-0 text-muted small">{{ item.get_status_display }}{% if item.location %} • {{ item.location }}{% endif %}</p>
+                  </div>
+                  <div class="d-flex align-items-start gap-2">
+                    <span class="badge bg-danger">Lost</span>
+                    {% if user.is_authenticated %}
+                      <form method="post" action="{% url 'delete_item' item.id %}" onsubmit="return confirm('Delete this report?');">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete">🗑️</button>
+                      </form>
+                    {% endif %}
+                  </div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="alert alert-secondary mb-0">No lost items reported yet.</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card bg-glass shadow-sm">
+      <div class="card-header bg-success text-white rounded-top-4">
+        <h5 class="mb-0">🟢 Found Items ({{ found_count }})</h5>
+      </div>
+      <div class="card-body">
+        {% if found_items %}
+          <div class="list-group">
+            {% for item in found_items %}
+              <div class="list-group-item mb-3 rounded-4 shadow-sm">
+                <div class="d-flex justify-content-between align-items-start gap-3">
+                  <div class="flex-grow-1">
+                    <a href="{% url 'item_detail' item.id %}" class="stretched-link text-decoration-none text-dark">
+                      <h6 class="mb-1">{{ item.title }}</h6>
+                    </a>
+                    <p class="mb-0 text-muted small">{{ item.get_status_display }}{% if item.location %} • {{ item.location }}{% endif %}</p>
+                  </div>
+                  <div class="d-flex align-items-start gap-2">
+                    <span class="badge bg-success">Found</span>
+                    {% if user.is_authenticated %}
+                      <form method="post" action="{% url 'delete_item' item.id %}" onsubmit="return confirm('Delete this report?');">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete">🗑️</button>
+                      </form>
+                    {% endif %}
+                  </div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="alert alert-secondary mb-0">No found items reported yet.</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% if not items %}
+  <div class="alert alert-info text-center rounded-4 mt-5" role="alert">
+    <h5 class="alert-heading">No reports yet</h5>
+    <p class="mb-0">Be the first to report a lost or found item. <a href="/portal/">Submit now</a></p>
+  </div>
+{% endif %}
+{% endblock %}

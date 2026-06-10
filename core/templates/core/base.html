@@ -1,0 +1,149 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Lost & Found Portal{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="{% static 'core/css/landing.css' %}" rel="stylesheet">
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+      body {
+        min-height: 100vh;
+        overflow-x: hidden;
+        background-color: #edf6ff;
+        background-image:
+          radial-gradient(circle at 18% 10%, rgba(59,130,246,0.18), transparent 18%),
+          radial-gradient(circle at 82% 4%, rgba(56,189,248,0.14), transparent 16%),
+          linear-gradient(180deg, #eef7ff 0%, #f9fbff 45%, #ffffff 100%);
+      }
+      body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        background-image:
+          radial-gradient(circle at 20% 8%, rgba(59,130,246,0.10), transparent 16%),
+          radial-gradient(circle at 78% 20%, rgba(16,185,129,0.08), transparent 14%),
+          linear-gradient(135deg, rgba(59,130,246,0.08), transparent 38%);
+        pointer-events: none;
+        z-index: -1;
+      }
+      main {
+        position: relative;
+        z-index: 1;
+      }
+      .navbar {
+        background: rgba(255, 255, 255, 0.92) !important;
+        backdrop-filter: blur(12px);
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      }
+      .navbar-brand {
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        color: #0d6efd !important;
+      }
+      .nav-link {
+        color: #344054 !important;
+      }
+      .nav-link:hover {
+        color: #0d6efd !important;
+      }
+      .card {
+        border: none;
+        border-radius: 1.35rem;
+      }
+      .card.bg-glass,
+      .card.bg-glass-soft {
+        background: rgba(255,255,255,0.84);
+        backdrop-filter: blur(14px);
+        border: 1px solid rgba(255,255,255,0.75);
+      }
+      .btn-primary {
+        background: linear-gradient(135deg, #2563eb, #0d6efd);
+        border: none;
+      }
+      .btn-outline-primary {
+        color: #0d6efd;
+        border-color: rgba(13,110,253,.45);
+      }
+      .btn-outline-primary:hover {
+        background: rgba(13,110,253,0.08);
+      }
+      .hero-label {
+        font-size: 0.88rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+      }
+      .stat-card {
+        border-radius: 1.4rem;
+      }
+      .list-group-item {
+        border-radius: 1rem;
+      }
+      .footer {
+        background: rgba(255,255,255,0.9);
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-light py-3 shadow-sm">
+      <div class="container">
+        <a class="navbar-brand" href="/">Lost & Found Portal</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="/">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/portal/">Portal</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/dashboard/">Dashboard</a>
+            </li>
+            {% if user.is_authenticated %}
+            <li class="nav-item">
+              <a class="nav-link" href="#">Hello, {{ user.username }}</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'logout' %}">Logout</a>
+            </li>
+            {% else %}
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'login' %}">Login</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'register' %}">Register</a>
+            </li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <main class="container py-5">
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+      {% block content %}{% endblock %}
+    </main>
+    <footer class="bg-white text-center py-4 mt-5 shadow-sm footer">
+      <div class="container">
+        <p class="text-muted mb-0">&copy; 2026 Lost & Found Portal. Help reunite people with their belongings.</p>
+      </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    {% block extra_js %}{% endblock %}
+  </body>
+</html>

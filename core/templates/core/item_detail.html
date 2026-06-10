@@ -1,0 +1,92 @@
+{% extends 'core/base.html' %}
+
+{% block title %}{{ item.title }} - Lost & Found Portal{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+  <div class="col-lg-8">
+    <a href="/dashboard/" class="btn btn-outline-primary mb-4">&larr; Back to Dashboard</a>
+    
+    <div class="card bg-glass shadow-sm p-4">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-start gap-4 mb-4">
+        <div>
+          <h1 class="h3 fw-bold mb-2">{{ item.title }}</h1>
+          <p class="text-muted mb-0">Reported on {{ item.created_at|date:"M d, Y H:i" }}</p>
+        </div>
+        {% if item.status == 'lost' %}
+          <span class="badge bg-danger py-2 px-3 fs-6">{{ item.get_status_display }}</span>
+        {% else %}
+          <span class="badge bg-success py-2 px-3 fs-6">{{ item.get_status_display }}</span>
+        {% endif %}
+      </div>
+
+      <div class="mb-4">
+        <h5 class="mb-3">Description</h5>
+        <p class="fs-6 text-secondary">{{ item.description }}</p>
+      </div>
+
+      <div class="row g-4 mb-4">
+        <div class="col-md-6">
+          <div class="p-4 rounded-4 bg-white shadow-sm h-100">
+            <h6 class="text-muted mb-2">Location</h6>
+            <p class="fw-semibold mb-0">{{ item.location|default:"Not specified" }}</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="p-4 rounded-4 bg-white shadow-sm h-100">
+            <h6 class="text-muted mb-2">Status</h6>
+            <p class="fw-semibold mb-0">{{ item.get_status_display }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 rounded-4 bg-white shadow-sm">
+        <h5 class="mb-3">Contact Information</h5>
+        <p class="mb-0"><strong>Contact:</strong> {{ item.contact }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card bg-glass shadow-sm sticky-top" style="top: 20px;">
+      <div class="card-header bg-primary text-white rounded-top-4">
+        <h5 class="mb-0">Quick Info</h5>
+      </div>
+      <div class="card-body">
+        <dl class="row mb-0">
+          <dt class="col-sm-5 text-muted">Status:</dt>
+          <dd class="col-sm-7">
+            {% if item.status == 'lost' %}
+              <span class="badge bg-danger">Lost</span>
+            {% else %}
+              <span class="badge bg-success">Found</span>
+            {% endif %}
+          </dd>
+
+          <dt class="col-sm-5 text-muted">Location:</dt>
+          <dd class="col-sm-7">{{ item.location|default:"Not specified" }}</dd>
+
+          <dt class="col-sm-5 text-muted">Reported:</dt>
+          <dd class="col-sm-7">{{ item.created_at|date:"M d, Y" }}</dd>
+
+          <dt class="col-sm-5 text-muted">Time:</dt>
+          <dd class="col-sm-7">{{ item.created_at|date:"H:i" }}</dd>
+        </dl>
+
+        <hr class="my-3">
+
+        <div class="d-grid gap-2">
+          <a href="mailto:{{ item.contact }}" class="btn btn-primary">📧 Contact Via Email</a>
+          <a href="tel:{{ item.contact }}" class="btn btn-outline-primary">📞 Call Contact</a>
+          {% if user.is_authenticated %}
+            <form method="post" action="{% url 'delete_item' item.id %}" onsubmit="return confirm('Are you sure you want to delete this item?');">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-danger">🗑️ Delete Item</button>
+            </form>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

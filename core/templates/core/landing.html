@@ -1,0 +1,110 @@
+
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Home - Lost & Found Portal{% endblock %}
+
+{% block content %}
+<div class="row align-items-center gy-5 py-5">
+  <div class="col-lg-6">
+    <div class="card bg-glass shadow-sm border-0 p-5 fade-in-up">
+      <div class="mb-4">
+        <span class="hero-label text-primary">Community lost & found</span>
+        <h1 class="display-4 fw-bold mt-3">Find lost items. Help reunite the community.</h1>
+        <p class="lead text-muted mt-3">Share reports, contact finders, and increase the chance of recovery — quickly and easily.</p>
+      </div>
+      <div class="d-flex flex-column flex-sm-row gap-3 mt-4">
+        {% if user.is_authenticated %}
+          <a href="{% url 'dashboard' %}" class="btn btn-primary btn-lg">Go to Dashboard</a>
+          <a href="{% url 'portal' %}" class="btn btn-outline-primary btn-lg">Portal</a>
+        {% else %}
+          <a href="{% url 'register' %}" class="btn btn-primary btn-lg">Get Started</a>
+          <a href="{% url 'login' %}" class="btn btn-outline-primary btn-lg">Login</a>
+        {% endif %}
+      </div>
+
+      <div class="mt-4 d-flex gap-3 flex-wrap">
+        <div class="cta-pill bg-white shadow-sm p-2"><strong class="text-primary">Fast</strong> reports</div>
+        <div class="cta-pill bg-white shadow-sm p-2"><strong class="text-primary">Secure</strong> contacts</div>
+        <div class="cta-pill bg-white shadow-sm p-2"><strong class="text-primary">Community</strong> driven</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="hero-figure">
+      <img src="{% static 'core/images/hero.svg' %}" alt="Hero" class="hero-img">
+    </div>
+    <div class="row gx-3 mt-3">
+      <div class="col-4 text-center">
+        <div class="card feature-card p-3 mt-3">
+          <div class="icon mb-2">
+            <img src="{% static 'core/images/report.svg' %}" alt="Report" width="48">
+          </div>
+          <h6 class="mb-0 mt-2">Report</h6>
+          <small class="d-block text-muted">Post quickly</small>
+        </div>
+      </div>
+      <div class="col-4 text-center">
+        <div class="card feature-card p-3 mt-3">
+          <div class="icon mb-2">
+            <img src="{% static 'core/images/found.svg' %}" alt="Found" width="48">
+          </div>
+          <h6 class="mb-0 mt-2">Resolve</h6>
+          <small class="d-block text-muted">Connect & return</small>
+        </div>
+      </div>
+      <div class="col-4 text-center">
+        <div class="card feature-card p-3 mt-3">
+          <div class="icon mb-2">
+            <img src="{% static 'core/images/community.svg' %}" alt="Community" width="48">
+          </div>
+          <h6 class="mb-0 mt-2">Trusted</h6>
+          <small class="d-block text-muted">Local network</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="my-5">
+
+<div class="row gy-4">
+  <div class="col-md-6">
+    <div class="card bg-glass shadow-sm h-100 p-4">
+      <div class="card-body d-flex gap-3 align-items-center">
+        <div class="flex-shrink-0">
+          <img src="{% static 'core/images/report.svg' %}" width="56" alt="Report">
+        </div>
+        <div>
+          <h5 class="card-title mb-1">📝 Report an Item</h5>
+          <p class="card-text text-muted mb-0">Describe what was lost or found so others can help reunite belongings with owners.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card bg-glass shadow-sm h-100 p-4">
+      <div class="card-body d-flex gap-3 align-items-center">
+        <div class="flex-shrink-0">
+          <img src="{% static 'core/images/found.svg' %}" width="56" alt="Found">
+        </div>
+        <div>
+          <h5 class="card-title mb-1">🔍 Find Matches</h5>
+          <p class="card-text text-muted mb-0">Browse and search reports to find possible matches for your item.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mt-5">
+  <h5 class="mb-3">Community photos</h5>
+  <div class="gallery-grid">
+    <img src="{% static 'core/images/hero.svg' %}" alt="gallery-1">
+    <img src="{% static 'core/images/report.svg' %}" alt="gallery-2">
+    <img src="{% static 'core/images/community.svg' %}" alt="gallery-3">
+  </div>
+</div>
+
+{% endblock %}
